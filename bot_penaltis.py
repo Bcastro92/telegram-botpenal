@@ -9,12 +9,16 @@ CHAT_ID = "1650297789"
 def send_telegram_message(text):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {"chat_id": CHAT_ID, "text": text}
-    requests.post(url, data=payload)
+    r = requests.post(url, data=payload)
+    print("Mensagem enviada:", text, "Status:", r.status_code)
 
 # --- Polymarket (Data API) ---
 def get_all_events():
     url = "https://data-api.polymarket.com/markets"
     response = requests.get(url)
+    print("Status da API:", response.status_code)
+    print("Resposta bruta:", response.text[:500])  # mostra os primeiros 500 caracteres
+
     try:
         data = response.json()
     except ValueError:
@@ -61,4 +65,3 @@ send_telegram_message(f"🔎 Teste Google: {team} está em pênaltis? {resultado
 
 # --- Inicia monitoramento automático ---
 monitor()
-
