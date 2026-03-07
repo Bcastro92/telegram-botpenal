@@ -11,14 +11,14 @@ def send_telegram_message(text):
     payload = {"chat_id": CHAT_ID, "text": text}
     requests.post(url, data=payload)
 
-# --- Polymarket Analytics ---
+# --- Polymarket (Data API) ---
 def get_all_events():
-    url = "https://polymarketanalytics.com/api/markets"
+    url = "https://data-api.polymarket.com/markets"
     response = requests.get(url)
     try:
         data = response.json()
     except ValueError:
-        print("⚠️ Erro: resposta inválida da API Polymarket Analytics")
+        print("⚠️ Erro: resposta inválida da API Polymarket")
         return []
     # Filtra apenas mercados de futebol
     football_events = [m for m in data if "football" in m.get("category", "").lower()]
@@ -52,7 +52,7 @@ def monitor():
 
 # --- Teste inicial ---
 events = get_all_events()
-send_telegram_message(f"✅ Bot conectado! {len(events)} mercados de futebol encontrados no Polymarket Analytics")
+send_telegram_message(f"✅ Bot conectado! {len(events)} mercados de futebol encontrados no Polymarket")
 
 # --- Teste manual com um time específico ---
 team = "Flamengo"
@@ -61,3 +61,4 @@ send_telegram_message(f"🔎 Teste Google: {team} está em pênaltis? {resultado
 
 # --- Inicia monitoramento automático ---
 monitor()
+
