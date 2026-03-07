@@ -24,8 +24,11 @@ def get_all_events():
     except ValueError:
         print("⚠️ Erro: resposta inválida da API Polymarket")
         return []
-    # Filtra apenas mercados de futebol
-    football_events = [m for m in data if "football" in m.get("category", "").lower()]
+    # Filtro mais amplo para futebol
+    football_events = [
+        m for m in data
+        if any(word in m.get("category", "").lower() for word in ["football", "soccer", "sports"])
+    ]
     return football_events
 
 # --- Google ---
@@ -65,3 +68,4 @@ send_telegram_message(f"🔎 Teste Google: {team} está em pênaltis? {resultado
 
 # --- Inicia monitoramento automático ---
 monitor()
+
