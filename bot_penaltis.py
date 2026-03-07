@@ -12,12 +12,12 @@ def send_telegram_message(text):
     r = requests.post(url, data=payload)
     print("Mensagem enviada:", text, "Status:", r.status_code)
 
-# --- Polymarket (Data API) ---
+# --- Polymarket (Gamma API) ---
 def get_all_events():
-    url = "https://data-api.polymarket.com/markets"
+    url = "https://gamma-api.polymarket.com/markets"
     response = requests.get(url)
     print("Status da API:", response.status_code)
-    print("Resposta bruta:", response.text[:500])  # mostra os primeiros 500 caracteres
+    print("Resposta bruta:", response.text[:500])  # debug: primeiros 500 caracteres
 
     try:
         data = response.json()
